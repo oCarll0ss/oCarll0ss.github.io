@@ -2,12 +2,9 @@
 
 Site pessoal feito com HTML e CSS puro, publicado no GitHub Pages.
 
-## 1. Personalizar
-Em `index.html`, troque:
-- `SEU-USUARIO` pelo seu usuário do GitHub
-- `seuemail@exemplo.com` pelo seu e-mail
+**Link:** https://ocarll0ss.github.io
 
-## 2. Publicar no GitHub Pages
+## Como publicar no GitHub Pages
 1. No GitHub, crie um repositório **público** chamado exatamente `SEU-USUARIO.github.io`.
 2. Envie os arquivos desta pasta (pelo site, em "Add file > Upload files", ou pelo terminal):
    ```bash

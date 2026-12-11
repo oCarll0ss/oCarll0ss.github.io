@@ -1,20 +1,51 @@
+/* Cores do site (claro) */
+:root {
+  --fundo: #f4f6f5;
+  --caixa: #ffffff;
+  --texto: #2b3330;
+  --texto-suave: #6b7672;
+  --titulo: #134e4a;
+  --destaque: #0d9488;
+  --destaque-suave: #e6f4f2;
+  --topo-1: #0f3b3a;
+  --topo-2: #14706a;
+  --sombra: rgba(16, 40, 38, 0.08);
+}
+
+/* Cores do site (modo escuro automático) */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fundo: #0e1514;
+    --caixa: #16201f;
+    --texto: #e3ebe9;
+    --texto-suave: #93a39f;
+    --titulo: #7dd3c8;
+    --destaque: #2dd4bf;
+    --destaque-suave: #1b2e2c;
+    --topo-1: #0a2625;
+    --topo-2: #0f4f4b;
+    --sombra: rgba(0, 0, 0, 0.4);
+  }
+}
+
 * {
   box-sizing: border-box;
 }
 
 body {
   font-family: 'Segoe UI', Arial, sans-serif;
-  background-color: #eef1f6;
-  color: #333;
+  background-color: var(--fundo);
+  color: var(--texto);
   margin: 0;
+  line-height: 1.6;
 }
 
 /* Topo com o cartão de visita */
 .topo {
-  background: linear-gradient(135deg, #1a4d8f, #2e86de);
+  background: linear-gradient(135deg, var(--topo-1), var(--topo-2));
   color: #fff;
   text-align: center;
-  padding: 50px 20px 70px;
+  padding: 50px 20px 80px;
 }
 
 .foto {
@@ -23,18 +54,21 @@ body {
   margin: 0 auto 15px;
   border-radius: 50%;
   background-color: #fff;
-  color: #1a4d8f;
+  color: #0f3b3a;
   font-size: 40px;
   font-weight: bold;
   display: flex;
   align-items: center;
   justify-content: center;
-  border: 4px solid rgba(255, 255, 255, 0.5);
+  border: 4px solid rgba(255, 255, 255, 0.35);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
 }
 
 .topo h1 {
   margin: 0;
   font-size: 34px;
+  line-height: 1.2;
+  letter-spacing: 0.3px;
 }
 
 .subtitulo {
@@ -45,77 +79,103 @@ body {
 
 .cidade {
   margin: 0;
-  opacity: 0.85;
+  opacity: 0.8;
 }
 
-/* Conteúdo */
-.conteudo {
-  max-width: 750px;
-  margin: -40px auto 0;
-  padding: 0 20px;
+.botoes {
+  margin-top: 22px;
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
 }
 
-.caixa {
-  background-color: #fff;
-  border-radius: 12px;
-  padding: 25px 30px;
-  margin-bottom: 20px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
-}
-
-.caixa h2 {
-  margin-top: 0;
-  color: #1a4d8f;
-  border-left: 4px solid #2e86de;
-  padding-left: 10px;
-}
-
-/* Conhecimentos */
-.tags span {
-  display: inline-block;
-  background-color: #e3edfa;
-  color: #1a4d8f;
-  padding: 6px 14px;
-  border-radius: 20px;
-  margin: 4px;
+.botao {
+  color: #fff;
+  border: 1.5px solid rgba(255, 255, 255, 0.6);
+  padding: 8px 20px;
+  border-radius: 25px;
   font-weight: 600;
   transition: 0.2s;
 }
 
-.tags span:hover {
-  background-color: #2e86de;
-  color: #fff;
+.botao:hover {
+  background-color: #fff;
+  color: #0f3b3a;
+  text-decoration: none;
 }
 
-/* Projetos */
-.projetos {
-  display: flex;
-  gap: 15px;
-  flex-wrap: wrap;
+/* Conteúdo */
+.conteudo {
+  max-width: 760px;
+  margin: -45px auto 0;
+  padding: 0 16px;
 }
 
-.projeto {
-  flex: 1;
-  min-width: 200px;
-  border: 1px solid #dde4ee;
-  border-radius: 10px;
-  padding: 15px;
-  transition: 0.2s;
+.caixa {
+  background-color: var(--caixa);
+  border-radius: 14px;
+  padding: 25px 30px;
+  margin-bottom: 18px;
+  box-shadow: 0 4px 14px var(--sombra);
 }
 
-.projeto:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.1);
-}
-
-.projeto h3 {
+.caixa h2 {
   margin-top: 0;
-  color: #2e86de;
+  margin-bottom: 12px;
+  font-size: 20px;
+  color: var(--titulo);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.caixa h2::before {
+  content: "";
+  width: 6px;
+  height: 22px;
+  border-radius: 3px;
+  background-color: var(--destaque);
+}
+
+.caixa p {
+  margin: 0 0 8px;
+}
+
+.caixa p:last-child {
+  margin-bottom: 0;
+}
+
+/* Formação e Experiência */
+.item {
+  background-color: var(--destaque-suave);
+  border-radius: 10px;
+  padding: 14px 18px;
+}
+
+.item + .item {
+  margin-top: 10px;
+}
+
+.item h3 {
+  margin: 0;
+  color: var(--titulo);
+  font-size: 17px;
+}
+
+.item p {
+  margin: 4px 0 0;
+}
+
+.detalhe {
+  font-size: 14px;
+  color: var(--texto-suave);
 }
 
 a {
-  color: #2e86de;
+  color: var(--destaque);
   text-decoration: none;
+  overflow-wrap: anywhere;
 }
 
 a:hover {
@@ -124,6 +184,18 @@ a:hover {
 
 footer {
   text-align: center;
-  color: #777;
+  color: var(--texto-suave);
   padding: 20px;
+  font-size: 14px;
+}
+
+/* Celular */
+@media (max-width: 500px) {
+  .topo h1 {
+    font-size: 26px;
+  }
+
+  .caixa {
+    padding: 20px;
+  }
 }
